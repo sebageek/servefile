@@ -150,7 +150,7 @@ class FileBaseHandler(BaseHTTPServer.BaseHTTPRequestHandler):
             myfile.seek(fromto[0])
 
         if fromto is not None:
-            self.send_response(216)
+            self.send_response(206)
             self.send_header('Content-Range', 'bytes %d-%d/%d' % (fromto[0], fromto[1], fileLength))
             fileLength = fromto[1] - fromto[0] + 1
         else:
